@@ -88,6 +88,7 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 | [0202-happy-number](https://github.com/Thisisravigupta/Leetcode/tree/master/0202-happy-number) |
 | [0392-is-subsequence](https://github.com/Thisisravigupta/Leetcode/tree/master/0392-is-subsequence) |
 | [0977-squares-of-a-sorted-array](https://github.com/Thisisravigupta/Leetcode/tree/master/0977-squares-of-a-sorted-array) |
+| [1768-merge-strings-alternately](https://github.com/Thisisravigupta/Leetcode/tree/master/1768-merge-strings-alternately) |
 ## String
 |  |
 | ------- |
@@ -104,6 +105,7 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 | [0387-first-unique-character-in-a-string](https://github.com/Thisisravigupta/Leetcode/tree/master/0387-first-unique-character-in-a-string) |
 | [0392-is-subsequence](https://github.com/Thisisravigupta/Leetcode/tree/master/0392-is-subsequence) |
 | [0843-guess-the-word](https://github.com/Thisisravigupta/Leetcode/tree/master/0843-guess-the-word) |
+| [1768-merge-strings-alternately](https://github.com/Thisisravigupta/Leetcode/tree/master/1768-merge-strings-alternately) |
 ## Queue
 |  |
 | ------- |

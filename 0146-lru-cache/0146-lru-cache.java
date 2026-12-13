@@ -1,46 +1,65 @@
 class LRUCache {
+    class Node {
+        int key, value;
+        Node prev, next;
+        Node(int key, int value) {
+            this.key = key;
+            this.value = value;
+        }
+    }
+
     private int capacity;
-    private List<int[]> cache;
-    private int timer;
+    private Map<Integer, Node> map;
+    private Node head, tail;
 
     public LRUCache(int capacity) {
         this.capacity = capacity;
-        this.cache = new ArrayList<>();
-        this.timer = 0;
+        this.map = new HashMap<>();
+
+        head = new Node(0, 0);
+        tail = new Node(0, 0);
+        head.next = tail;
+        tail.prev = head;
     }
     
     public int get(int key) {
-        timer++;
-        for (int[] entry : cache) {
-            if (entry[0] == key) {
-                entry[2] = timer;
-                return entry[1];
-            }
-        }
-        return -1;
+        if (!map.containsKey(key)) return -1;
+        Node node = map.get(key);
+
+        removeNode(node);
+        addToFront(node);
+        return node.value;
     }
     
     public void put(int key, int value) {
-        timer++;
+        if (map.containsKey(key)) {
+            Node node = map.get(key);
+            node.value = value;
+            removeNode(node);
+            addToFront(node);
+        } else {
+            Node node = new Node(key, value);
+            map.put(key, node);
+            addToFront(node);
 
-        for (int[] entry : cache) {
-            if(entry[0] == key) {
-                entry[1] = value;
-                entry[2] = timer;
-                return;
+            if (map.size() > capacity) {
+                Node lru = tail.prev;
+                removeNode(lru);
+                map.remove(lru.key);
             }
         }
+    }
 
-        if (cache.size() == capacity) {
-            int lruIndex = 0;
-            for (int i = 1; i < cache.size(); i++) {
-                if (cache.get(i)[2] < cache.get(lruIndex)[2]) {
-                    lruIndex = i;
-                }
-            }
-            cache.remove(lruIndex);
-        }
-        cache.add(new int[]{key, value, timer});
+    private void removeNode(Node node) {
+        node.prev.next = node.next;
+        node.next.prev = node.prev;
+    }
+
+    private void addToFront(Node node) {
+        node.next = head.next;
+        node.prev = head;
+        head.next.prev = node;
+        head.next = node;
     }
 }
 
